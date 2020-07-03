@@ -63,6 +63,8 @@ int main() {
     return 0;
 }
 
+
+
 ```
 
 </td>
@@ -141,6 +143,9 @@ proejct2/
 ....
 include
 CMakeLists.txt
+
+
+
 ```
 
 </td>
@@ -166,31 +171,56 @@ add_subdirectory(project2)
 
 </td>
 </tr>
-</table>
-
-Subprojects carry a `CMakeLists.txt` file like in the first example.
-
-**CMakeLists.txt**
+<tr>
+  <th><b>project1/CMakeLists.txt</b></th>
+  <th><b>project2/CMakeLists.txt</b></th>
+</tr>
+<tr>
+<td>
 
 ```cmake
-cmake_minimum_required(VERSION 3.1 FATAL_ERROR)
-project(project1)
+cmake_minimum_required(VERSION 3.0.0 FATAL_ERROR)
+project(project1 CXX)
 
-set(PROJECT_INCLUDE_DIR ${PROJECT_SOURCE_DIR}/include)
-set(PROJECT_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src)
+set(PROJECT1_VARIABLE "Accessible from project2")
 
-set(PROJECT1_SRCS
-  ${PROJECT_SOURCE_DIR}/some.cpp
-  ${PROJECT_SOURCE_DIR}/someother.cpp
+add_library(project1
+    ${PROJECT_SOURCE_DIR}/src/project1.cpp
 )
 
-target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE ${PROJECT_BINARY_DIR})
-target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE ${PROJECT_INCLUDE_DIR})
+target_include_directories(project1 PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)
 
-add_library(${PROJECT_NAME} SHARED ${PROJECT1_SRCS})
+
+
 ```
 
-Here's how you build the root project, including any subproject.
+</td>
+<td>
+
+```cmake
+cmake_minimum_required(VERSION 3.0.0 FATAL_ERROR)
+project(project2 CXX)
+
+add_executable(project2
+    ${PROJECT_SOURCE_DIR}/src/main.cpp
+)
+
+target_include_directories(project2 PRIVATE
+    ../project1/include
+)
+
+target_link_libraries(project2 PRIVATE
+    project1
+)
+```
+
+</td>
+</tr>
+<tr></tr>
+<tr>
+<td colspan="2">
 
 ```bash
 mkdir build
@@ -198,3 +228,9 @@ cd build
 cmake -G Ninja ..
 cmake --build .
 ```
+
+</td>
+</tr>
+</table>
+
+Which would build the root project, along with any subproject(s).
