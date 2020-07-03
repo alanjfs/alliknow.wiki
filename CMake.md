@@ -26,7 +26,7 @@ All I know about CMake.
 | |
 | [**`include`**](https://cmake.org/cmake/help/latest/command/include.html) | Copy/paste another CMakeLists.txt file into the calling one
 | |
-| [**`add_definitions("-DUNICODE" "-D_UNICODE")`**](https://cmake.org/cmake/help/latest/command/add_definitions.html) | ... | What is a "definition"?
+| [**`add_definitions`**](https://cmake.org/cmake/help/latest/command/add_definitions.html) | ... | What is a "definition"?
 
 <br>
 <br>
