@@ -5,7 +5,6 @@ All I know about CMake.
 
 | Commnad | Description | Comment
 |:--------|:------------|:------
-| |
 | **`add_executable`**               | Should reference *all* source files required to produce this executable. | Can there be more than one?
 | |
 | **`add_library`**                  | Like `add_executable`, but generates a library instead
