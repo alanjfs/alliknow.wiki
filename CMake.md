@@ -57,3 +57,12 @@ add_executable(hello_world PRIVATE
 </td>
 </tr>
 </table>
+
+<br>
+<br>
+
+### Example 2 - Subprojects
+
+Sometimes you encounter projects with projects within projects, like [Magnum](), and want to know how to build upon that with your own code.
+
+> ...
