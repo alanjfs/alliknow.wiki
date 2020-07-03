@@ -35,7 +35,7 @@ All I know about CMake.
 
 The Hello World of CMake.
 
-**TLDR**
+<details><summary>TLDR</summary>
 
 ```bash
 invoke-webrequest -outfile example1.zip https://github.com/alanjfs/alliknow/files/4870906/example1.zip
@@ -46,6 +46,8 @@ cmake --build .
 hello_world
 # Hello World
 ```
+
+</details>
 
 <table>
 <tr>
@@ -107,7 +109,7 @@ Sometimes you encounter projects with projects within projects, like [Magnum](),
 
 > [Reference](http://techminded.net/blog/modular-c-projects-with-cmake.html)
 
-**TLDR**
+<details><summary>TLDR</summary>
 
 ```bash
 invoke-webrequest -outfile learncmake2.zip https://github.com/alanjfs/alliknow/files/4870875/learncmake2.zip
@@ -117,6 +119,8 @@ cmake -G Ninja ..
 cmake --build .
 ../bin/project2
 ```
+
+</details>
 
 <table>
 <tr>
