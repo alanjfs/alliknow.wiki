@@ -44,7 +44,8 @@ int main() {
 <td>
 
 ```cmake
-cmake_minimum_required(VERSION 3.1 FATAL_ERROR)  # Release of VS2015
+# 3.1 dates back to when Visual Studio 2015 was released
+cmake_minimum_required(VERSION 3.1 FATAL_ERROR)
 
 # Required
 project(hello_world)
