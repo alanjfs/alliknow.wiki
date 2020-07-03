@@ -52,8 +52,7 @@ int main() {
 <td>
 
 ```cmake
-# 3.1 dates back to when Visual Studio 2015 was released
-cmake_minimum_required(VERSION 3.1 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.1 FATAL_ERROR) # circa 2013+
 
 # Required
 project(hello_world)
@@ -61,6 +60,19 @@ project(hello_world)
 add_executable(hello_world PRIVATE
     main.cpp
 )
+```
+
+</td>
+</tr>
+<tr></tr>
+<tr>
+<td colspan=2>
+
+```bash
+mkdir build
+cd build
+cmake -G Ninja ..
+cmake --build .
 ```
 
 </td>
