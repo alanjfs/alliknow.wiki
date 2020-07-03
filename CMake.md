@@ -15,6 +15,14 @@ All I know about CMake.
 | **`target_include_directories`**   | Where paths are either absolute or relative the `CMakeLists.txt` file
 | |
 | **`set`**                          | Set any arbitrary key/value pair | Useful as options to nested CMake projects?
+| |
+| **`set_property`**                 | ... | What is a "property" and what is the difference?
+| |
+| **`find_package`**                 | ... | What is a "package"?
+| |
+| **`add_subdirectory`**             | Add a *subproject*, with it's own CMakeLists.txt file | How do variables work across projects?
+| |
+| [**`option`**](https://cmake.org/cmake/help/latest/command/option.html) | Provide end-user variable
 
 <br>
 <br>
@@ -66,4 +74,84 @@ add_executable(hello_world PRIVATE
 
 Sometimes you encounter projects with projects within projects, like [Magnum](), and want to know how to build upon that with your own code.
 
-> ...
+> [Reference](http://techminded.net/blog/modular-c-projects-with-cmake.html)
+
+<table>
+<tr>
+<th>Structure</th><th>CMakeLists.txt</th>
+</tr>
+
+<tr>
+<td>
+
+```bash
+project1/
+    include
+    src
+    CmakeLists.txt
+proejct2/
+    include
+    src
+    CmakeLists.txt
+....
+include
+CMakeLists.txt
+```
+
+</td>
+
+<td>
+
+```cmake
+cmake_minimum_required(VERSION 3.1 FATAL_ERROR)
+project (rootproject)
+
+# Set some variables
+set(CMAKE_BINARY_DIR ${CMAKE_SOURCE_DIR}/build)
+set(EXECUTABLE_OUTPUT_PATH ${CMAKE_BINARY_DIR})
+set(LIBRARY_OUTPUT_PATH ${CMAKE_BINARY_DIR})
+set(PROJECT_INCLUDE_DIR ${PROJECT_SOURCE_DIR}/include)
+
+target_include_directories(rootproject PRIVATE ${PROJECT_INCLUDE_DIR})
+target_include_directories(rootproject PRIVATE ${PROJECT_SOURCE_DIR})
+
+add_subdirectory(project1)
+add_subdirectory(project2)
+```
+
+</td>
+</tr>
+</table>
+
+Subprojects carry a `CMakeLists.txt` file like in the first example.
+
+**CMakeLists.txt**
+
+```cmake
+cmake_minimum_required(VERSION 3.1 FATAL_ERROR)
+project(project1)
+
+set(PROJECT_INCLUDE_DIR ${PROJECT_SOURCE_DIR}/include)
+set(PROJECT_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+set(PROJECT1_SRCS
+  ${PROJECT_SOURCE_DIR}/some.cpp
+  ${PROJECT_SOURCE_DIR}/someother.cpp
+)
+
+target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE ${PROJECT_BINARY_DIR})
+target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE ${PROJECT_INCLUDE_DIR})
+
+add_library(${PROJECT_NAME} SHARED ${PROJECT1_SRCS})
+```
+
+Here's how you build the root project, including any subproject.
+
+```bash
+mkdir build
+cd build
+cmake -G Ninja ..
+cmake --build .
+```
+
+> WIP
