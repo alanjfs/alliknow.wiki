@@ -162,8 +162,10 @@ set(EXECUTABLE_OUTPUT_PATH ${CMAKE_BINARY_DIR})
 set(LIBRARY_OUTPUT_PATH ${CMAKE_BINARY_DIR})
 set(PROJECT_INCLUDE_DIR ${PROJECT_SOURCE_DIR}/include)
 
-target_include_directories(rootproject PRIVATE ${PROJECT_INCLUDE_DIR})
-target_include_directories(rootproject PRIVATE ${PROJECT_SOURCE_DIR})
+target_include_directories(rootproject PRIVATE
+                           ${PROJECT_INCLUDE_DIR})
+target_include_directories(rootproject PRIVATE
+                           ${PROJECT_SOURCE_DIR})
 
 add_subdirectory(project1)
 add_subdirectory(project2)
