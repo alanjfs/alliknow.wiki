@@ -35,6 +35,18 @@ All I know about CMake.
 
 The Hello World of CMake.
 
+**TLDR**
+
+```bash
+invoke-webrequest -outfile example1.zip https://github.com/alanjfs/alliknow/files/4870906/example1.zip
+expand-archive ./example1.zip
+cd example1/build
+cmake -G Ninja ..
+cmake --build .
+hello_world
+# Hello World
+```
+
 <table>
 <tr>
   <th>main.cpp</th><th>CMakeLists.txt</th>
@@ -62,7 +74,7 @@ cmake_minimum_required(VERSION 3.1 FATAL_ERROR)
 # Required
 project(hello_world)
 
-add_executable(hello_world PRIVATE
+add_executable(hello_world
     main.cpp
 )
 ```
@@ -78,6 +90,8 @@ mkdir build
 cd build
 cmake -G Ninja ..
 cmake --build .
+hello_world
+# Hello World
 ```
 
 </td>
@@ -92,6 +106,17 @@ cmake --build .
 Sometimes you encounter projects with projects within projects, like [Magnum](), and want to know how to build upon that with your own code.
 
 > [Reference](http://techminded.net/blog/modular-c-projects-with-cmake.html)
+
+**TLDR**
+
+```bash
+invoke-webrequest -outfile learncmake2.zip https://github.com/alanjfs/alliknow/files/4870875/learncmake2.zip
+expand-archive ./learncmake2.zip
+cd learncmake2/build
+cmake -G Ninja ..
+cmake --build .
+../bin/project2
+```
 
 <table>
 <tr>
@@ -170,5 +195,3 @@ cd build
 cmake -G Ninja ..
 cmake --build .
 ```
-
-> WIP
