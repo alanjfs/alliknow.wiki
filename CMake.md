@@ -153,19 +153,13 @@ CMakeLists.txt
 <td>
 
 ```cmake
-cmake_minimum_required(VERSION 3.1 FATAL_ERROR)
-project (rootproject)
+cmake_minimum_required(VERSION 3.0.0 FATAL_ERROR)
+project(rootproject)
 
-# Set some variables
-set(CMAKE_BINARY_DIR ${CMAKE_SOURCE_DIR}/build)
+# Separate build stuff from useful stuff
+set(CMAKE_BINARY_DIR ${CMAKE_SOURCE_DIR}/bin)
 set(EXECUTABLE_OUTPUT_PATH ${CMAKE_BINARY_DIR})
 set(LIBRARY_OUTPUT_PATH ${CMAKE_BINARY_DIR})
-set(PROJECT_INCLUDE_DIR ${PROJECT_SOURCE_DIR}/include)
-
-target_include_directories(rootproject PRIVATE
-                           ${PROJECT_INCLUDE_DIR})
-target_include_directories(rootproject PRIVATE
-                           ${PROJECT_SOURCE_DIR})
 
 add_subdirectory(project1)
 add_subdirectory(project2)
