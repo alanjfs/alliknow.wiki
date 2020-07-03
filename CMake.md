@@ -52,7 +52,8 @@ int main() {
 <td>
 
 ```cmake
-cmake_minimum_required(VERSION 3.1 FATAL_ERROR) # circa 2013+
+# circa 2013+
+cmake_minimum_required(VERSION 3.1 FATAL_ERROR)
 
 # Required
 project(hello_world)
