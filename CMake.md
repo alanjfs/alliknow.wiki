@@ -46,6 +46,10 @@ All I know about CMake.
 | **`property`** | ...
 | | 
 | **`subdirectory`** | Nested CMakeLists.txt file
+| | 
+| **`${}`** | Variable expansion, for variables created with `set()`. Expanded immediately.
+| | 
+| **`$<>`** | Generator expression, not evaluated until build system is generated
 
 <br>
 <br>
@@ -76,3 +80,36 @@ All I know about CMake.
 | [**`include()`**](https://cmake.org/cmake/help/latest/command/include.html) | Copy/paste another CMakeLists.txt file into the calling one
 | |
 | [**`add_definitions()`**](https://cmake.org/cmake/help/latest/command/add_definitions.html) | ... | What is a "definition"?
+| |
+| **`function()`** | Encapsulate a series of commands in another command (like any programming language)
+| |
+| **`macro()`** | Same as function, except it doesn't have any scope. Text-replacement.
+| |
+
+
+#### Examples
+
+```cmake
+#
+# function Example
+#
+function(my_command input output)
+  # ...
+  set(${output} ... PARENT_SCOPE)
+endfunction()
+my_command(foo bar)
+
+#
+# macro Example
+#
+macro(my_command input output)
+  # ...
+endmacro()
+my_command(foo bar)
+
+#
+# $<> Example
+#
+target_compile_definitions(foo PRIVATE
+  "VERBOSITY=$<IF:$<CONFIG:Debug>,30,10>"
+```
