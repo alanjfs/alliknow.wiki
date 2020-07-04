@@ -5,7 +5,7 @@ All I know about CMake.
 | Quick Facts
 |:-----
 | CMake 3.0.0+ is "modern CMake" which replaces variables for "targets"
-| Think of each "target" as an object, with add_executable/add_library as constructors, and `target_*` as member functions
+| Think of each "target" as an object, with `add_executable`/`add_library` as constructors, and `target_*` as member functions
 | The only datatype is `string`
 | Forget `add_compile_options`, `include_directories`, `link_directories`, `link_libraries`
 
