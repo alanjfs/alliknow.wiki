@@ -5,15 +5,17 @@ All I know about CMake.
 | Quick Facts
 |:-----
 | CMake 3.0.0+ is "modern CMake" which replaces variables for "targets"
+| Think of each "target" as an object, with add_executable/add_library as constructors, and `target_*` as member functions
 | The only datatype is `string`
+| Forget `add_compile_options`, `include_directories`, `link_directories`, `link_libraries`
 
 <br>
 
 | Reference | Description
 |------:|:-----
 | [Quickbits CMake](https://www.youtube.com/channel/UCZWlddYGo0thjvXC2AGkpcQ) | The basics
-| [Effective CMake](https://www.youtube.com/watch?v=rLopVhns4Zs&feature=youtu.be) | All around
 | [More Modern CMake](https://www.youtube.com/watch?v=y7ndUhdQuU8) | Advanced
+| [Effective CMake](https://www.youtube.com/watch?v=rLopVhns4Zs&feature=youtu.be) | Advanced
 | [Magnum](https://github.com/mosra/magnum) | Advanced example
 | [Ramblings](https://pabloariasal.github.io/2018/02/19/its-time-to-do-cmake-right/) | An opinionated view on "modern CMake"
 
@@ -50,6 +52,10 @@ All I know about CMake.
 | **`${}`** | Variable expansion, for variables created with `set()`. Expanded immediately.
 | | 
 | **`$<>`** | Generator expression, not evaluated until build system is generated
+| | 
+| **`non-INTERFACE`** | "Build requirement of target"
+| |
+| **`INTERFACE`** | "Usage requirement of target" i.e. requirements for anything *linking against this target*
 
 <br>
 <br>
@@ -85,13 +91,23 @@ All I know about CMake.
 | |
 | **`macro()`** | Same as function, except it doesn't have any scope. Text-replacement.
 | |
+| **`message()`** | Print something to the terminal
+| |
 
+<br>
 
-#### Examples
+#### Short Examples
 
 ```cmake
 #
-# function Example
+# message()
+#
+message(DEPRECATION
+  "Something has been deprecated!
+)
+
+#
+# function()
 #
 function(my_command input output)
   # ...
@@ -100,7 +116,7 @@ endfunction()
 my_command(foo bar)
 
 #
-# macro Example
+# macro()
 #
 macro(my_command input output)
   # ...
@@ -108,8 +124,26 @@ endmacro()
 my_command(foo bar)
 
 #
-# $<> Example
+# $<>
 #
 target_compile_definitions(foo PRIVATE
   "VERBOSITY=$<IF:$<CONFIG:Debug>,30,10>"
+
+#
+# target_compile_features()
+#
+target_compile_features(Foo
+  PUBLIC
+    cxx_strong_enums
+  PRIVATE
+    cxx_lambdas
+    cxx_range_for
+)
+
+#
+# find_package
+#
+find_package(Foo 2.0 REQUIRED)
+# ...
+target_link_libraries(... Foo::Foo ...)  # Always use namespace::-syntax
 ```
