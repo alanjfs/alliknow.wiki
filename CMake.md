@@ -103,7 +103,7 @@ All I know about CMake.
 # message()
 #
 message(DEPRECATION
-  "Something has been deprecated!
+  "Something has been deprecated!"
 )
 
 #
