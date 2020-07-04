@@ -1,9 +1,16 @@
 All I know about CMake.
 
 <br>
+
+**References**
+
+- [Quickbits CMake](https://www.youtube.com/channel/UCZWlddYGo0thjvXC2AGkpcQ) *Basics*
+- [More Modern CMake](https://www.youtube.com/watch?v=y7ndUhdQuU8) *Advanced*
+
+<br>
 <br>
 
-| Commnad | Description | Comment
+| Command | Description | Comment
 |:--------|:------------|:------
 | **`add_executable`**               | Should reference *all* source files required to produce this executable. | Can there be more than one?
 | |
