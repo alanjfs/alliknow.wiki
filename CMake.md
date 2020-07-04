@@ -10,6 +10,9 @@ All I know about CMake.
 | Forget `add_compile_options`, `include_directories`, `link_directories`, `link_libraries`
 
 <br>
+<br>
+
+### Reference
 
 | Reference | Description
 |------:|:-----
@@ -20,8 +23,9 @@ All I know about CMake.
 | [Ramblings](https://pabloariasal.github.io/2018/02/19/its-time-to-do-cmake-right/) | An opinionated view on "modern CMake"
 
 <br>
+<br>
 
-# Jargon
+### Jargon
 
 | Jargon | Definition
 |-------:|:----------
@@ -62,7 +66,7 @@ All I know about CMake.
 <br>
 <br>
 
-# Commands
+### Commands
 
 | Command | Description | Comment
 |--------:|:------------|:------
@@ -99,7 +103,7 @@ All I know about CMake.
 
 <br>
 
-#### Short Examples
+### Short Examples
 
 ```cmake
 #
