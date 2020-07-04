@@ -12,6 +12,7 @@ All I know about CMake.
 | Reference | Description
 |------:|:-----
 | [Quickbits CMake](https://www.youtube.com/channel/UCZWlddYGo0thjvXC2AGkpcQ) | The basics
+| [Effective CMake](https://www.youtube.com/watch?v=rLopVhns4Zs&feature=youtu.be) | All around
 | [More Modern CMake](https://www.youtube.com/watch?v=y7ndUhdQuU8) | Advanced
 | [Magnum](https://github.com/mosra/magnum) | Advanced example
 | [Ramblings](https://pabloariasal.github.io/2018/02/19/its-time-to-do-cmake-right/) | An opinionated view on "modern CMake"
