@@ -2,16 +2,40 @@ All I know about CMake.
 
 <br>
 
-**References**
+| Reference | Description
+|------:|:-----
+| [Quickbits CMake](https://www.youtube.com/channel/UCZWlddYGo0thjvXC2AGkpcQ) | The basics
+| [More Modern CMake](https://www.youtube.com/watch?v=y7ndUhdQuU8) | Advanced
 
-- [Quickbits CMake](https://www.youtube.com/channel/UCZWlddYGo0thjvXC2AGkpcQ) *Basics*
-- [More Modern CMake](https://www.youtube.com/watch?v=y7ndUhdQuU8) *Advanced*
+<br>
+
+| Jargon | Definition
+|-------:|:----------
+| CMakeLists.txt | The `setup.py` of CMake
+| | 
+| target | The final output from a build
+| | 
+| library | Target is a `.lib/so/a`
+| | 
+| executable | Target is a `.exe`
+| | 
+| variable | Arbitrary key/value pair, like any programming language
+| | 
+| option | User-editable variable
+| | 
+| definition | ...
+| | 
+| package | ...
+| | 
+| property | ...
+| | 
+| subdirectory | Nested CMakeLists.txt file
 
 <br>
 <br>
 
 | Command | Description | Comment
-|:--------|:------------|:------
+|--------:|:------------|:------
 | **`add_executable`**               | Should reference *all* source files required to produce this executable. | Can there be more than one?
 | |
 | **`add_library`**                  | Like `add_executable`, but generates a library instead
