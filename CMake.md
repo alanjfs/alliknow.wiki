@@ -2,16 +2,30 @@ All I know about CMake.
 
 <br>
 
+| Quick Facts
+|:-----
+| CMake 3.0.0+ is "modern CMake" which replaces variables for "targets"
+| The only datatype is `string`
+
+<br>
+
 | Reference | Description
 |------:|:-----
 | [Quickbits CMake](https://www.youtube.com/channel/UCZWlddYGo0thjvXC2AGkpcQ) | The basics
 | [More Modern CMake](https://www.youtube.com/watch?v=y7ndUhdQuU8) | Advanced
 | [Magnum](https://github.com/mosra/magnum) | Advanced example
+| [Ramblings](https://pabloariasal.github.io/2018/02/19/its-time-to-do-cmake-right/) | An opinionated view on "modern CMake"
 
 <br>
 
 | Jargon | Definition
 |-------:|:----------
+| **`directory`** | May contain a `CMakeLists.txt`
+| |
+| **`script`** | Any file with `.cmake` suffix
+| |
+| **`module`** | `.cmake` files on `CMAKE_MODULE_PATH`, similar to `PYTHONPATH`
+| |
 | **`CMakeLists.txt`** | The `setup.py` of CMake
 | | 
 | **`target`** | The final output from a build
@@ -35,8 +49,11 @@ All I know about CMake.
 <br>
 <br>
 
+
 | Command | Description | Comment
 |--------:|:------------|:------
+| **`command_name`** | Scripting commands change the state of the command processor<br>  - `set()` variables<br>  - Change behavior of other commands<br>Project commands<br>  - Create build targets<br>  - Modify build targets<br>Command invocations are not expressions (?)
+| | 
 | **`add_executable()`**               | Should reference *all* source files required to produce this executable. | Can there be more than one?
 | |
 | **`add_library()`**                  | Like `add_executable`, but generates a library instead
@@ -45,7 +62,7 @@ All I know about CMake.
 | |
 | **`target_include_directories()`**   | Where paths are either absolute or relative the `CMakeLists.txt` file
 | |
-| **`set()`**                          | Set any arbitrary key/value pair | Useful as options to nested CMake projects?
+| **`set()`**                          | - Key/value pair<br>- Expand with `${}`<br>- Lists are `;`-separated strings<br>- CMake variables are not environment variables (unlike Makefile)<br>- Unset variables expands to an empty string | Useful as options to nested CMake projects?
 | |
 | **`set_property()`**                 | ... | What is a "property" and what is the difference?
 | |
