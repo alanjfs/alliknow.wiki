@@ -6,6 +6,7 @@ All I know about CMake.
 |------:|:-----
 | [Quickbits CMake](https://www.youtube.com/channel/UCZWlddYGo0thjvXC2AGkpcQ) | The basics
 | [More Modern CMake](https://www.youtube.com/watch?v=y7ndUhdQuU8) | Advanced
+| [Magnum](https://github.com/mosra/magnum) | Advanced example
 
 <br>
 
