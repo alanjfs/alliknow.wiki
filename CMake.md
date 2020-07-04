@@ -21,6 +21,8 @@ All I know about CMake.
 
 <br>
 
+# Jargon
+
 | Jargon | Definition
 |-------:|:----------
 | **`directory`** | May contain a `CMakeLists.txt`
@@ -60,6 +62,7 @@ All I know about CMake.
 <br>
 <br>
 
+# Commands
 
 | Command | Description | Comment
 |--------:|:------------|:------
