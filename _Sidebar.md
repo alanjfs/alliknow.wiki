@@ -9,7 +9,7 @@ All I know about..
 - [[Hello CMake]]
 - [[CMake Subprojects I]]
 - [[CMake Subprojects II]]
-- [Find Module](cmake-example-4)
+- [[CMake Find Module]]
 
 **Gists**
 
