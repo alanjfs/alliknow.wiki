@@ -6,9 +6,9 @@ All I know about..
 
 **Examples**
 
-- [Hello World](cmake-example-1)
-- [Subprojects I](cmake-example-2)
-- [Subprojects II](cmake-example-3)
+- [[Hello CMake]]
+- [[CMake Subprojects I]]
+- [[CMake Subprojects II]]
 - [Find Module](cmake-example-4)
 
 **Gists**
