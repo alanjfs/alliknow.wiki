@@ -5,9 +5,18 @@ All I know about CMake.
 | Quick Facts
 |:-----
 | CMake 3.0.0+ is "modern CMake" which replaces variables for "targets"
-| Think of each "target" as an object<br>..with `add_executable`/`add_library` as constructors, and `target_*` as member functions
-| The only datatype is `string`
+| The only datatype in CMake is `string`
 | Forget `add_compile_options`, `include_directories`, `link_directories`, `link_libraries`
+
+<br>
+
+These are the only commands you need.
+
+| Command-line | Description
+|:-------------|:----------
+| `cmake .. -G Ninja`              | Generates a build configuration
+| `cmake --build .`                | Calls `ninja` for you
+| `cmake --build . --target install` | Is not what you think, it's [CMake Jargon](https://cmake.org/cmake/help/v3.7/command/install.html)
 
 <br>
 <br>
@@ -100,12 +109,30 @@ All I know about CMake.
 | |
 | **`message()`** | Print something to the terminal
 | |
+| **`find_library()`** | Given a name, e.g. `Box2D`, find a `.lib` file matching it. Or `.bc` for Emscripten. And store it in the variable given.
+| | 
+| **`find_path()`** | Given a series of `NAMES`, find 1 absolute path whereof the pattern is a child, e.g. `Box2D/Box2D.h`
 
 <br>
 
 ### Short Examples
 
 ```cmake
+#
+# find_library()
+#
+# Given `/some/dir/Box2D.lib`..
+find_library(MY_VARIABLE NAMES Box2D)
+# ..stores `/some/dir/Box2D.lib` in `MY_VARIABLE`
+
+#
+# find_path()
+#
+# Given `/some/dir/Box2D/Box2D.h`..
+find_path(MY_VARIABLE NAMES Box2D/Box2D.h)
+# ..stores `/some/dir` in `MY_VARIABLE`
+# ..if found, else `-NOTFOUND`
+
 #
 # message()
 #
