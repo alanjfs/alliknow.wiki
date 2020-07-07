@@ -1,6 +1,6 @@
 ### Subprojects II
 
-In [[CMake Example 2]] you may have noticed we referenced the `include/` directory from `project2` in `project1` with a *relative path*.
+In [[CMake Subprojects I]] you may have noticed we referenced the `include/` directory from `project2` in `project1` with a *relative path*.
 
 ```cmake
 target_include_directories(project2 PRIVATE
