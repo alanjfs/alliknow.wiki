@@ -14,11 +14,13 @@ These are the only commands you need.
 
 | Command-line | Description
 |:-------------|:----------
-| `cmake .. -G Ninja`              | Generates a build configuration
+| `cmake .. -GNinja`              | Generates a build configuration
 | | 
 | `cmake --build .`                | Calls `ninja` for you
 | | 
 | `cmake --build . --target install` | Is not what you think, it's [CMake Jargon](https://cmake.org/cmake/help/v3.7/command/install.html)
+
+> `cmake -G Ninja`, with an additional space, works with CMake 3.13+. That is, a too-new version, VS2017 ships with 3.12
 
 <br>
 <br>
